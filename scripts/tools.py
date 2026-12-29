@@ -1,7 +1,7 @@
 """Draws assets/tools.svg, the tools as planets around a star.
 
-Usage: python scripts/tools.py BricolageGrotesque-500.woff2
-(from the npm package @fontsource/bricolage-grotesque; needs fonttools, brotli, numpy and Pillow)
+Usage: python scripts/tools.py BricolageGrotesque-800.woff2
+(from the npm package @fontsource/bricolage-grotesque; needs fonttools and brotli)
 
 To add a tool, put it in ORBITS with a radius and a planet from space.py, and run again.
 The script stops if two planets, or a planet and the star, would ever touch.
@@ -18,9 +18,9 @@ ORBITS = [  # x radius, y radius, centre y, seconds per turn, first angle, (tool
     (480, 310, 378, 120, 50, [("JavaScript", 37, "venus"), ("C", 38, "neptune"), ("C++", 34, "saturn"), ("Linux", 30, "moon"), ("Git", 33, "mars")]),
 ]
 W, H = 1200, 800
-SUN, SUN_R = (600, 374), 62
+SUN, SUN_R = (600, 374), 70
 SIZE, STEPS = 36, 48
-LABEL = "#F3F6FF"
+LABEL = "#FFFFFF"
 
 
 def place(orbit, angle):
@@ -52,25 +52,19 @@ def check(face):
                            for p in inner for q in outer), f"{a} and {b} would collide"
 
 
-def picture(href, r, extra=""):
-    return f'<image href="{href}" x="{-r:g}" y="{-r:g}" width="{2 * r:g}" height="{2 * r:g}"{extra}/>'
-
-
 def draw(face):
     check(face)
-    css = ["@keyframes tw{50%{opacity:.15}}.tw{animation:tw 5s ease-in-out infinite}",
-           "@keyframes co{50%{transform:scale(1.07)}}.co{animation:co 9s ease-in-out infinite}"]
-    out = ['<defs><clipPath id="f"><rect width="1200" height="800" rx="16"/></clipPath>'
-           # night side: clear towards the star, dark away from it
-           '<linearGradient id="n" x1="0" x2="1"><stop offset=".3" stop-color="#02040a" stop-opacity="0"/>'
-           '<stop offset=".58" stop-color="#02040a" stop-opacity=".72"/><stop offset=".82" stop-color="#02040a" stop-opacity=".96"/></linearGradient></defs>',
-           f'<g clip-path="url(#f)"><image href="{space.sky(W, H, SUN)}" width="{W}" height="{H}"/>']
-    for i in range(16):  # a few stars twinkle
-        x, y = (97 + i * 331) % 1160 + 20, (61 + i * 197) % 760 + 20
-        out.append(f'<circle class="tw" cx="{x}" cy="{y}" r="{.8 + i % 3 * .3:.1f}" fill="#fff" style="animation-delay:-{i * 1.7 % 5:.1f}s"/>')
+    css = ["@keyframes tw{50%{transform:scale(.35)}}.tw{animation:tw 4s ease-in-out infinite}",
+           "@keyframes sp{to{transform:translateX(-400px)}}.sp{transform:translateX(-100px);animation:sp linear infinite}",
+           "@keyframes fl{to{transform:rotate(360deg)}}.fl{animation:fl 40s linear infinite}.r{animation-duration:28s;animation-direction:reverse}",
+           "@keyframes cm{0%{transform:translate(640px,-60px)}9%,100%{transform:translate(1480px,314px)}}"
+           ".cm{transform:translate(640px,-60px);animation:cm 22s 3s linear infinite}"]
+    out = [f'<defs><clipPath id="f"><rect width="{W}" height="{H}" rx="16"/></clipPath><clipPath id="c"><circle r="100"/></clipPath></defs>',
+           f'<g clip-path="url(#f)">{space.sky(W, H)}']
     for rx, ry, cy, *_ in ORBITS:
-        out.append(f'<ellipse cx="600" cy="{cy}" rx="{rx}" ry="{ry}" fill="none" stroke="#c9d6ff" stroke-opacity=".2" stroke-width="1.5"/>')
-    out.append(f'<g transform="translate({SUN[0]} {SUN[1]})"><g class="co">{picture(space.sun(), SUN_R * 2)}</g></g>')
+        out.append(f'<ellipse cx="600" cy="{cy}" rx="{rx}" ry="{ry}" fill="none" stroke="#aeb4ff" stroke-opacity=".5" '
+                   'stroke-width="3.5" stroke-dasharray="14 13" stroke-linecap="round"/>')
+    out.append(f'<g transform="translate({SUN[0]} {SUN[1]})">{space.sun(SUN_R - 14)}</g>')
 
     for i, orbit in enumerate(ORBITS):
         seconds, first, tools = orbit[3:]
@@ -92,15 +86,14 @@ def draw(face):
             px, py, k = place(orbit, 2 * pi * turn)
             delay = f"animation-delay:-{turn * seconds:.2f}s"
             angle = degrees(atan2(py - SUN[1], px - SUN[0]))
-            body = picture(space.planet(kind), r)
-            night = f'<circle class="n{i}" r="{r + .4}" fill="url(#n)" style="transform:rotate({angle:.1f}deg);{delay}"/>'
+            shade = f'<g class="n{i}" style="transform:rotate({angle:.1f}deg);{delay}">{space.light()}</g>'
+            body = space.planet(kind, 14 + 3 * j + 5 * i) + shade + space.OUTLINE
             if kind == "saturn":
-                body = picture(space.ring(False), r * 2.2) + body + night + picture(space.ring(True), r * 2.2)
-            else:
-                body += night
+                body = space.ring(False) + body + space.ring(True)
+            body = f'<g transform="scale({r / 100})">{body}</g>'
             label = face.path(name, -face.width(name, SIZE) / 2, r + 35, SIZE)
             out.append(f'<g class="o{i}" style="transform:translate({px:.1f}px,{py:.1f}px) scale({k:.3f});{delay}">{body}'
-                       + shape(label, LABEL, ' stroke="#04060e" stroke-opacity=".55" stroke-width="5" stroke-linejoin="round" paint-order="stroke"') + "</g>")
+                       + shape(label, LABEL, f' stroke="{space.INK}" stroke-width="9" stroke-linejoin="round" paint-order="stroke"') + "</g>")
     css.append("@media(prefers-reduced-motion:reduce){[class]{animation:none}}")
     names = ", ".join(t[0] for o in ORBITS for t in o[5])
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
