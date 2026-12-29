@@ -69,12 +69,13 @@ def surface(kind):
         art = patches(rng, [(60, -30, 56, 26), (150, 40, 48, 22), (250, -25, 50, 34), (345, 35, 46, 24)], "#7be08d", "#0f7f68")
         art += patches(rng, [(65, -32, 22, 9), (250, -26, 20, 13), (345, 36, 18, 8)], "#c9f59b")
         art += patches(rng, [(120, -62, 18, 10), (200, 62, 24, 10), (15, 45, 16, 12)], "#8a6be0")
-    elif kind == "jupiter":
-        base = "#ffe3b3"
-        art = band(rng, -72, -50, "#e39a5c") + band(rng, -36, -8, "#c96f3f") + band(rng, -28, -18, "#e08c52", 4)
-        art += band(rng, 16, 44, "#e39a5c") + band(rng, 60, 74, "#c96f3f") + band(rng, 86, 120, "#a9552f")
-        for x in (90,):
-            art += f'<ellipse cx="{x}" cy="30" rx="40" ry="24" fill="#fff0d2"/><ellipse cx="{x}" cy="30" rx="31" ry="17" fill="#e2452f"/><path d="M{x - 17} 32Q{x} 18 {x + 17} 30" fill="none" stroke="#ff8b63" stroke-width="6" stroke-linecap="round"/>'
+    elif kind == "shark":
+        base = "#22b8d6"
+        art = band(rng, -78, -56, "#7fe3ee") + band(rng, -20, 6, "#1597bd", 8) + band(rng, 44, 120, "#0f7fae", 8)
+        for x, y, k in ((60, 18, 1), (255, 30, 1.1), (160, -32, .7), (355, -30, .75)):
+            art += (f'<g transform="translate({x} {y}) scale({k})"><path d="M-36 14Q-14 -10 12 -50Q14 -14 36 14Z" fill="#5a6b8c" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
+                    '<path d="M-16 4Q-2 -12 5 -28" fill="none" stroke="#a9b8d4" stroke-width="7" stroke-linecap="round"/>'
+                    '<path d="M-54 18q13 -13 27 0t27 0t27 0t27 0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>')
     elif kind == "venus":
         base = "#ffcf33"
         art = band(rng, -80, -58, "#ffe58a", 9) + band(rng, -34, -12, "#f2a51f", 10) + band(rng, 8, 26, "#ffe58a", 10) + band(rng, 46, 70, "#f2a51f", 9)

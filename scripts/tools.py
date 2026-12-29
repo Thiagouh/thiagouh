@@ -14,8 +14,8 @@ import space
 from hero import Face, shape
 
 ORBITS = [  # x radius, y radius, centre y, seconds per turn, first angle, (tool, radius, planet)
-    (235, 150, 358, 60, 20, [("Python", 36, "ocean"), ("PyTorch", 33, "lava"), ("OpenCV", 32, "forest"), ("Jupyter", 41, "jupiter")]),
-    (480, 310, 378, 120, 50, [("JavaScript", 37, "venus"), ("C", 38, "neptune"), ("C++", 34, "saturn"), ("Linux", 30, "moon"), ("Git", 33, "mars")]),
+    (235, 150, 358, 60, 20, [("Python", 36, "ocean"), ("PyTorch", 33, "lava"), ("OpenCV", 32, "forest"), ("Linux", 31, "moon")]),
+    (480, 310, 378, 120, 50, [("JavaScript", 37, "venus"), ("C", 38, "neptune"), ("C++", 34, "saturn"), ("Wireshark", 41, "shark"), ("Git", 33, "mars")]),
 ]
 W, H = 1200, 800
 SUN, SUN_R = (600, 374), 70
