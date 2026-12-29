@@ -21,8 +21,8 @@ jobs:
         with:
           github_user_name: Thiagouh
           outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=78d99c
+            dist/github-contribution-grid-snake.svg?color_snake=#BE185D&color_dots=#E3E8F4,#86E0B0,#3DBF83,#16935A,#0B6640
+            dist/github-contribution-grid-snake-dark.svg?color_snake=#F472B6&color_dots=#161D33,#1C7A50,#26A269,#34D399,#A7F3D0
 
       - name: Publish SVG to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0

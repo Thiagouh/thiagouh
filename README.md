@@ -1,74 +1,38 @@
-<p align="center">
-  <img src="assets/banner.svg" width="100%" alt="Thiago Lorhan, Computer Engineering at UFPB, with a retro terminal showing his broad interests." />
-  <img src="assets/typing.gif" width="100%" alt="Learning by building." />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="Thiago Lorhan, Computer Engineering at UFPB, Brazil. I teach machines to see and people to look inside.">
+</picture>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/thiago-lorhan/"><img src="https://img.shields.io/badge/LinkedIn-CONNECT-9765FF?style=for-the-badge" alt="Connect on LinkedIn" /></a>
-  <a href="https://github.com/Thiagouh?tab=repositories"><img src="https://img.shields.io/badge/GitHub-EXPLORE_PROJECTS-50DAD4?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="Explore my repositories" /></a>
-</p>
+I work with computer vision, as a researcher in an Embrapii-supported project at UFPB and as a member of [TAIL](https://github.com/TailUFPB), the university's Technology and Artificial Intelligence League. When a concept takes me a while to understand, I build something that makes it easier for the next person.
 
-<img src="assets/section-01.png" width="100%" alt="01 / About" />
+[LinkedIn](https://www.linkedin.com/in/thiago-lorhan/) · [Study notes](https://aprendendo-machine-learning.vercel.app) · [What I'm listening to](https://www.last.fm/user/Thiagouh)
 
-I'm **Thiago Lorhan**, a Computer Engineering student at **UFPB**, Brazil.
+## Selected work
 
-I enjoy exploring different areas of computing, understanding how things work, and turning ideas into practical projects. My current research work is part of an Embrapii-supported project.
+### [Transformer 3D](https://github.com/Thiagouh/transformer-playground)
 
-### `research & community`
+<a href="https://github.com/Thiagouh/transformer-playground"><img src="assets/transformer-3d.webp" width="100%" alt="Transformer 3D home screen: a sentence on the left and the model's attention columns in 3D on the right"></a>
 
-<table width="100%">
-  <tr>
-    <td align="center" width="50%">
-      <a href="https://github.com/TAILUFPB"><img src="https://github.com/TAILUFPB.png?size=128" width="76" height="76" alt="TAIL logo" /></a><br />
-      <strong>TAIL</strong><br />
-      <sub>Member of the Technology and Artificial Intelligence League at UFPB</sub>
-    </td>
-    <td align="center" width="50%">
-      <a href="https://embrapii.org.br/"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/EMBRAPII_Logo.svg" height="58" alt="Embrapii logo" /></a><br />
-      <strong>EMBRAPII</strong><br />
-      <sub>Researcher in an Embrapii-supported project at UFPB</sub>
-    </td>
-  </tr>
-</table>
+Walk through 12 Transformer models in 3D and open any number to see where it came from. The text model trains in your browser, so the values on screen are real. In Portuguese, made for an in-person machine learning course.
 
-<img src="assets/section-02.png" width="100%" alt="02 / Toolkit" />
+### [SpotAI](https://github.com/TailUFPB/Visao-Computacional-Esportes-2026.2)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-090C18?style=for-the-badge&amp;logo=python&amp;logoColor=63ECE5" alt="Python" />
-  <img src="https://img.shields.io/badge/PyTorch-090C18?style=for-the-badge&amp;logo=pytorch&amp;logoColor=B58BFF" alt="PyTorch" />
-  <img src="https://img.shields.io/badge/OpenCV-090C18?style=for-the-badge&amp;logo=opencv&amp;logoColor=63ECE5" alt="OpenCV" />
-  <img src="https://img.shields.io/badge/Jupyter-090C18?style=for-the-badge&amp;logo=jupyter&amp;logoColor=B58BFF" alt="Jupyter" />
-</p>
-<p align="center">
-  <img src="https://img.shields.io/badge/C-090C18?style=for-the-badge&amp;logo=c&amp;logoColor=63ECE5" alt="C" />
-  <img src="https://img.shields.io/badge/C++-090C18?style=for-the-badge&amp;logo=cplusplus&amp;logoColor=B58BFF" alt="C++" />
-  <img src="https://img.shields.io/badge/JavaScript-090C18?style=for-the-badge&amp;logo=javascript&amp;logoColor=63ECE5" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/Linux-090C18?style=for-the-badge&amp;logo=linux&amp;logoColor=B58BFF" alt="Linux" />
-  <img src="https://img.shields.io/badge/Git-090C18?style=for-the-badge&amp;logo=git&amp;logoColor=63ECE5" alt="Git" />
-</p>
+<a href="https://spotai-theta.vercel.app"><img src="assets/spotai.png" width="100%" alt="SpotAI, the scout that watches the game: a 3x3 half court with a play drawn on it"></a>
 
-<img src="assets/section-03.png" width="100%" alt="03 / Selected work" />
+Player statistics for 3x3 basketball, taken straight from game video. A TAIL team project; I worked on the base pipeline, reproducible model validation and court homography. [See the site](https://spotai-theta.vercel.app).
 
-| Project | Explore |
-| :--- | :--- |
-| **Machine learning datasets** | [Dataset exercises and notebooks →](https://github.com/Thiagouh/ml-datasets-solved) |
-| **Teaching & learning ML** | [My machine learning learning space →](https://github.com/Thiagouh/teaching-and-learning-machine-learning) |
-| **Space Invaders-style game** | [A game project →](https://github.com/Thiagouh/Jogo-estilo-Space-Invaders) |
+### [Aprendendo Machine Learning](https://github.com/Thiagouh/teaching-and-learning-machine-learning)
 
-### `activity.log`
+My study notes, from the intuition and the math to practice, written so that others can learn along. [Read them](https://aprendendo-machine-learning.vercel.app), in Portuguese.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Thiagouh/thiagouh/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Animated GitHub contribution activity" />
-</p>
+## Tools I reach for
 
-<img src="assets/section-04.svg" width="100%" alt="04 / Listening log" />
+**Vision and ML:** Python, PyTorch, OpenCV, Jupyter<br>
+**Everything else:** JavaScript, C, C++, Linux, Git
 
-<p align="center">
-  <a href="https://www.last.fm/user/Thiagouh">
-    <img src="https://lastfm-recently-played.jeffreyca.workers.dev/svg?user=Thiagouh&amp;count=4&amp;theme=dark&amp;bg_color=090C18&amp;text_color=E8EAF6&amp;artist_color=9BA7BD&amp;meta_color=718096&amp;accent_color=63ECE5&amp;logo_color=63ECE5&amp;width=440&amp;radius=4&amp;art=1&amp;header=0&amp;logo=0&amp;profile=off&amp;username=0&amp;avatar=0&amp;time=1&amp;stats=off&amp;footer=off&amp;loved=off" width="440" alt="Últimas faixas ouvidas no Spotify, sincronizadas pelo Last.fm" />
-  </a>
-</p>
+## A year of contributions
 
-<br />
-
-<img src="assets/footer.png" width="100%" alt="Always curious. Always building." />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Thiagouh/thiagouh/output/github-contribution-grid-snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/Thiagouh/thiagouh/output/github-contribution-grid-snake.svg" width="100%" alt="A snake eating the squares of my GitHub contribution calendar">
+</picture>
