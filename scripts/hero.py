@@ -13,11 +13,15 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
+import space
+
 NAME, ROLE = "Thiago Lorhan", "Computer Engineering at UFPB, Brazil"
 LINES = ["I want to know", "how machines"]
 W, H = 1200, 500
-GREEN, PALE, SOFT, FAINT, THREAD = "#0D3B2E", "#EDF5E6", "#A9CDB8", "#2C6350", "#FF7A45"
+PALE, SOFT, FAINT, THREAD = "#FFFFFF", "#C9C8F5", "#514C9E", "#FFB82E"
+CLOUDS = ((1130, 20, 120, ("#2b2468", "#45307f", "#633b90")), (40, 520, 130, ("#1f2f6c", "#1f4a80", "#23678c")))
 LEFT, VERB_X, VERB = 56, 742, 136
+TEXT = ((40, 40, 590, 165), (40, 285, 540, 455), (710, 30, 1160, 470))
 BASE = {"see": 146, "learn": 288, "break": 430}
 
 
@@ -46,6 +50,7 @@ def shape(d, fill, extra=""):
 
 def draw(medium, bold):
     css = [
+        "@keyframes tw{50%{transform:scale(.35)}}.tw{animation:tw 4s ease-in-out infinite}",
         ".a{animation:9s cubic-bezier(.3,.7,.2,1) infinite}",
         # the thread reaches each verb at the start of its third of the loop
         "@keyframes t0{0%{stroke-dashoffset:100}8%,30%{stroke-dashoffset:0;opacity:1}34%,99.9%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}",
@@ -57,7 +62,8 @@ def draw(medium, bold):
     ]
     css += [f".t{i}{{animation-name:t{i}}}.c{i}{{animation-name:c{i}}}" for i in range(3)]
     size = 66
-    out = [f'<rect width="{W}" height="{H}" rx="16" fill="{GREEN}"/>',
+    out = [f'<defs><clipPath id="f"><rect width="{W}" height="{H}" rx="16"/></clipPath></defs>'
+           f'<g clip-path="url(#f)">{space.sky(W, H, CLOUDS, 130, 12, False, clear=TEXT)}</g>',
            shape(bold.path(NAME, LEFT - 2, 98, 54), PALE),
            shape(medium.path(ROLE, LEFT, 142, 29), SOFT)]
     out += [shape(medium.path(s, LEFT - 3, 352 + 76 * i, size), PALE) for i, s in enumerate(LINES)]
@@ -104,7 +110,7 @@ def draw(medium, bold):
                    f".{part}{{transform:translate({dx}px,{dy}px);animation-name:{part}}}")
         out.append(f'<g class="a {part}"><g clip-path="url(#{part})">{shape(word, PALE, " class=" + chr(34) + "a c2" + chr(34))}</g></g>')
 
-    css.append("@media(prefers-reduced-motion:reduce){.a{animation:none}}")
+    css.append("@media(prefers-reduced-motion:reduce){.a,.tw{animation:none}}")
     label = f"{NAME}. {ROLE}. {' '.join(LINES)} see, learn and break."
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
             f'aria-label="{label}"><style>{"".join(css)}</style>{"".join(out)}</svg>\n')

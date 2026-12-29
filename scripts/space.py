@@ -6,7 +6,7 @@ that slides behind a round window, so each planet seems to spin.
 from math import cos, pi, sin
 from random import Random
 
-INK = "#0c0a26"
+INK, NIGHT = "#0c0a26", "#1c1a52"
 
 
 def loop(points):
@@ -160,9 +160,16 @@ def sparkle(x, y, r, color, delay):
             f'd="M0 {-r}Q{q:.1f} {-q:.1f} {r} 0Q{q:.1f} {q:.1f} 0 {r}Q{-q:.1f} {q:.1f} {-r} 0Q{-q:.1f} {-q:.1f} 0 {-r}Z"/></g>')
 
 
-def sky(w, h):
-    rng = Random(12)
-    out = [f'<rect width="{w}" height="{h}" fill="#1c1a52"/>']
+CLOUDS = ((1090, 70, 150, ("#2b2468", "#45307f", "#633b90")), (90, 760, 170, ("#1f2f6c", "#1f4a80", "#23678c")))
+
+
+def sky(w, h, clouds=CLOUDS, stars=150, sparkles=15, comet=True, seed=12, clear=()):
+    """clear lists the boxes (x0, y0, x1, y1) where text sits, so no star lands on it."""
+    def free(x, y):
+        return not any(a < x < c and b < y < d for a, b, c, d in clear)
+
+    rng = Random(seed)
+    out = [f'<rect width="{w}" height="{h}" fill="{NIGHT}"/>']
 
     def cloud(cx, cy, scale, color):
         """A bank of round puffs."""
@@ -170,14 +177,21 @@ def sky(w, h):
                         for dx, dy, r in ((-1.9, .25, .55), (-1.1, -.1, .8), (0, -.3, 1), (1.05, 0, .8), (1.9, .3, .5), (.3, .5, .9)))
         out.append(f'<g fill="{color}">{puffs}</g>')
 
-    for x, y, s, colors in ((1090, 70, 150, ("#2b2468", "#45307f", "#633b90")), (90, 760, 170, ("#1f2f6c", "#1f4a80", "#23678c"))):
+    for x, y, s, colors in clouds:
         side = 1 if x > w / 2 else -1
         for i, color in enumerate(colors):
             cloud(x + side * i * 62, y - side * i * 52, s * (1 - .13 * i), color)
-    for _ in range(150):
-        out.append(f'<circle cx="{rng.randrange(w)}" cy="{rng.randrange(h)}" r="{rng.choice((1.4, 1.8, 2.4))}" fill="{rng.choice(("#fff", "#bcd0ff", "#ffe3b0"))}" fill-opacity="{rng.choice((.45, .7, .95))}"/>')
-    for i in range(15):
-        out.append(sparkle((90 + i * 347) % 1140 + 30, (70 + i * 211) % 740 + 30, 8 + i * 5 % 9, ("#fff", "#ffe08a", "#a9d8ff")[i % 3], i * 1.3 % 4))
+    for _ in range(stars):
+        x, y = rng.randrange(w), rng.randrange(h)
+        r, color, dim = rng.choice((1.4, 1.8, 2.4)), rng.choice(("#fff", "#bcd0ff", "#ffe3b0")), rng.choice((.45, .7, .95))
+        if free(x, y):
+            out.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{color}" fill-opacity="{dim}"/>')
+    for i in range(sparkles):
+        x, y = (90 + i * 347) % 1140 + 30, (70 + i * 211) % (h - 60) + 30
+        if free(x, y):
+            out.append(sparkle(x, y, 8 + i * 5 % 9, ("#fff", "#ffe08a", "#a9d8ff")[i % 3], i * 1.3 % 4))
+    if not comet:
+        return "".join(out)
     # a comet crosses now and then
     out.append(f'<g class="cm"><g transform="rotate(24)"><path d="M0 -13Q-90 -16 -190 -4Q-120 -3 -150 5Q-80 3 -110 13Q-50 10 0 13Z" fill="#8fd6ff" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>'
                f'<path d="M0 -6Q-60 -7 -110 -1Q-60 4 0 7Z" fill="#e2f6ff"/><circle r="15" fill="#fff" stroke="{INK}" stroke-width="4"/><path d="M-6 6A9 9 0 0 0 9 -3" fill="none" stroke="#8fd6ff" stroke-width="4" stroke-linecap="round"/></g></g>')

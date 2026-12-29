@@ -4,6 +4,9 @@ I like exploring different areas of computing, finding out how things work and t
 
 [LinkedIn](https://www.linkedin.com/in/thiago-lorhan/) · [Study notes](https://aprendendo-machine-learning.vercel.app) · [What I'm listening to](https://www.last.fm/user/Thiagouh)
 
+<a href="https://github.com/TailUFPB"><img src="assets/tail.svg" width="49%" alt="TAIL logo. Member of TAIL, UFPB."></a>
+<a href="https://embrapii.org.br"><img src="assets/embrapii.svg" width="49%" alt="Embrapii logo. I do research in an Embrapii-supported project."></a>
+
 ## Some things I've worked on
 
 <table>
