@@ -1,9 +1,6 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Thiago Lorhan, Computer Engineering at UFPB, Brazil. I teach machines to see and people to look inside.">
-</picture>
+<img src="assets/hero.svg" width="100%" alt="Thiago Lorhan, Computer Engineering at UFPB, Brazil. I want to know how machines see, learn and break.">
 
-I like exploring different areas of computing, finding out how things work and turning ideas into practical projects. These days that is mostly computer vision, as a researcher in an Embrapii-supported project at UFPB and as a member of [TAIL](https://github.com/TailUFPB), the university's Technology and Artificial Intelligence League.
+I like exploring different areas of computing, finding out how things work and turning ideas into practical projects. These days that is mostly computer vision, as a researcher in an Embrapii-supported project at UFPB and as a member of [TAIL](https://github.com/TailUFPB), the university's Technology and Artificial Intelligence League. I'm also really into cybersecurity.
 
 [LinkedIn](https://www.linkedin.com/in/thiago-lorhan/) · [Study notes](https://aprendendo-machine-learning.vercel.app) · [What I'm listening to](https://www.last.fm/user/Thiagouh)
 
