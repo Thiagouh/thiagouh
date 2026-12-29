@@ -35,5 +35,4 @@ I like exploring different areas of computing, finding out how things work and t
 
 ## Tools I reach for
 
-**Vision and ML:** Python, PyTorch, OpenCV, Jupyter<br>
-**Everything else:** JavaScript, C, C++, Linux, Git
+<img src="assets/tools.svg" width="100%" alt="Animated solar system of the tools I use. Inner orbit: Python, PyTorch, OpenCV, Jupyter. Outer orbit: JavaScript, C, C++, Linux, Git.">
